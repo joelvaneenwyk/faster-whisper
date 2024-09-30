@@ -56,10 +56,10 @@ def test_transcribe(jfk_path):
     )
 
 
-def test_batched_transcribe(physcisworks_path):
+def test_batched_transcribe(physicsworks_path):
     model = WhisperModel("tiny")
     batched_model = BatchedInferencePipeline(model=model)
-    result, info = batched_model.transcribe(physcisworks_path, batch_size=16)
+    result, info = batched_model.transcribe(physicsworks_path, batch_size=16)
     assert info.language == "en"
     assert info.language_probability > 0.7
     segments = []
@@ -71,7 +71,7 @@ def test_batched_transcribe(physcisworks_path):
     assert len(segments) == 8
 
     result, info = batched_model.transcribe(
-        physcisworks_path,
+        physicsworks_path,
         batch_size=16,
         without_timestamps=False,
         word_timestamps=True,
@@ -145,9 +145,9 @@ def test_stereo_diarization(data_dir):
     assert transcription == "The horizon seems extremely distant."
 
 
-def test_multisegment_lang_id(physcisworks_path):
+def test_multisegment_lang_id(physicsworks_path):
     model = WhisperModel("tiny")
-    language_info = model.detect_language_multi_segment(physcisworks_path)
+    language_info = model.detect_language_multi_segment(physicsworks_path)
     assert language_info["language_code"] == "en"
     assert language_info["language_confidence"] > 0.8
 
