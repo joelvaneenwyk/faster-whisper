@@ -6,6 +6,7 @@ __pycache__/
 
 # Distribution / Packaging
 venv/
+.venv/
 
 # Unit Test
 .pytest_cache/
@@ -15,3 +16,6 @@ venv/
 .vscode/
 
 .mypy_cache/
+.ruff_cache/
+
+dist/

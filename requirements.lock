@@ -47,7 +47,7 @@ colorlog==6.8.2
 contourpy==1.3.0
     # via matplotlib
 ctranslate2==4.4.0
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 cycler==0.12.1
     # via matplotlib
 decorator==5.1.1
@@ -79,7 +79,7 @@ huggingface-hub==0.25.1
     # via pyannote-audio
     # via speechbrain
     # via tokenizers
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 humanfriendly==10.0
     # via coloredlogs
 hyperpyyaml==1.2.2
@@ -131,7 +131,7 @@ networkx==3.2.1
     # via torch
 numba==0.60.0
     # via librosa
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 numpy==1.26.3
     # via asteroid-filterbanks
     # via contourpy
@@ -154,7 +154,7 @@ numpy==1.26.3
 omegaconf==2.3.0
     # via pyannote-audio
 onnxruntime==1.19.2
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 optuna==4.0.0
     # via pyannote-pipeline
 packaging==22.0
@@ -186,7 +186,7 @@ protobuf==5.28.2
     # via onnxruntime
     # via tensorboardx
 pyannote-audio==3.3.2
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 pyannote-core==5.0.0
     # via pyannote-audio
     # via pyannote-database
@@ -282,7 +282,7 @@ tensorboardx==2.6.2.2
 threadpoolctl==3.5.0
     # via scikit-learn
 tokenizers==0.20.0
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 torch==2.4.1+cu124
     # via asteroid-filterbanks
     # via julius
@@ -295,7 +295,7 @@ torch==2.4.1+cu124
     # via torch-pitch-shift
     # via torchaudio
     # via torchmetrics
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 torch-audiomentations==0.11.1
     # via pyannote-audio
 torch-pitch-shift==1.2.5
@@ -305,7 +305,7 @@ torchaudio==2.4.1+cu124
     # via speechbrain
     # via torch-audiomentations
     # via torch-pitch-shift
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 torchmetrics==1.0.3
     # via lightning
     # via pyannote-audio
@@ -318,7 +318,7 @@ tqdm==4.64.1
     # via pytorch-lightning
     # via pytorch-metric-learning
     # via speechbrain
-    # via whisper-faster-ctranslate2-1
+    # via whisper-faster-ctranslate2
 typer==0.12.5
     # via pyannote-database
 typing-extensions==4.9.0
