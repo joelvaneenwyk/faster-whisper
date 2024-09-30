@@ -30,26 +30,19 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-
 license = "MIT"
-# url="https://github.com/SYSTRAN/faster-whisper"
-# keywords="openai whisper speech ctranslate2 inference quantization transformer"
+keywords = [
+    "openai",
+    "whisper",
+    "speech",
+    "ctranslate2",
+    "inference",
+    "quantization",
+    "transformer",
+]
+
 # include_package_data=True
-
-[[tool.rye.sources]]
-name = "pytorch"
-url = "https://download.pytorch.org/whl/cu124"
-type = "index"
-
-[[tool.rye.sources]]
-name = "simple"
-url = "https://pypi.org/simple"
-type = "index"
-
-[[tool.rye.sources]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-type = "index"
+# url="https://github.com/SYSTRAN/faster-whisper"
 
 [build-system]
 requires = ["hatchling"]
@@ -66,6 +59,21 @@ dev-dependencies = [
     "black>=24.8.0",
 ]
 
+[[tool.rye.sources]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+type = "index"
+
+[[tool.rye.sources]]
+name = "simple"
+url = "https://pypi.org/simple"
+type = "index"
+
+[[tool.rye.sources]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+type = "index"
+
 [tool.hatch.metadata]
 allow-direct-references = true
 
@@ -79,3 +87,11 @@ ignore = ["E203", "W503"]
 [tool.isort]
 profile = "black"
 lines_between_types = 1
+
+[tool.pytest.ini_options]
+addopts = "-v -rA --full-trace --capture=tee-sys"
+testpaths = [
+    "./tests",
+]
+log_file_level = "DEBUG"
+log_level = "DEBUG"
