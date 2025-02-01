@@ -244,11 +244,11 @@ def test_transcribe_signature():
     assert model_transcribe_args == pipeline_transcribe_args
 
 
-def test_monotonic_timestamps(physcisworks_path):
+def test_monotonic_timestamps(physicsworks_path):
     model = WhisperModel("tiny")
     pipeline = BatchedInferencePipeline(model=model)
 
-    segments, info = model.transcribe(physcisworks_path, word_timestamps=True)
+    segments, info = model.transcribe(physicsworks_path, word_timestamps=True)
     segments = list(segments)
 
     for i in range(len(segments) - 1):
@@ -259,7 +259,7 @@ def test_monotonic_timestamps(physcisworks_path):
             assert word.end <= segments[i].end
     assert segments[-1].end <= info.duration
 
-    segments, info = pipeline.transcribe(physcisworks_path, word_timestamps=True)
+    segments, info = pipeline.transcribe(physicsworks_path, word_timestamps=True)
     segments = list(segments)
 
     for i in range(len(segments) - 1):
