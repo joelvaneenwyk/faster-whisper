@@ -68,14 +68,14 @@ class FeatureExtractor:
     def stft(
         input_array: np.ndarray,
         n_fft: int,
-        hop_length: int = None,
-        win_length: int = None,
-        window: np.ndarray = None,
+        hop_length: int | None = None,
+        win_length: int | None = None,
+        window: np.ndarray | None = None,
         center: bool = True,
         mode: str = "reflect",
         normalized: bool = False,
-        onesided: bool = None,
-        return_complex: bool = None,
+        onesided: bool | None = None,
+        return_complex: bool | None = None,
     ):
         # Default initialization for hop_length and win_length
         hop_length = hop_length if hop_length is not None else n_fft // 4
@@ -117,7 +117,9 @@ class FeatureExtractor:
         if center:
             pad_amount = n_fft // 2
             input_array = np.pad(
-                input_array, ((0, 0), (pad_amount, pad_amount)), mode=mode
+                input_array,
+                ((0, 0), (pad_amount, pad_amount)),
+                mode=mode  # type: ignore
             )
 
         batch, length = input_array.shape
