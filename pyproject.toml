@@ -38,8 +38,21 @@ keywords = [
     "transformer",
 ]
 
-# include_package_data=True
-# url="https://github.com/SYSTRAN/faster-whisper"
+[project.urls]
+homepage = "https://github.com/SYSTRAN/faster-whisper"
+
+[tool.setuptools]
+include-package-data = true
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.3",
+    "ruff>=0.6.8",
+    "pyright>=1.1.382.post1",
+    "isort>=5.13.2",
+    "flake8>=7.1.1",
+    "black>=24.8.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -51,14 +64,6 @@ package = true
 prerelease = "allow"
 index-strategy = "unsafe-best-match"
 link-mode = "copy"
-dev-dependencies = [
-    "pytest>=8.3.3",
-    "ruff>=0.6.8",
-    "pyright>=1.1.382.post1",
-    "isort>=5.13.2",
-    "flake8>=7.1.1",
-    "black>=24.8.0",
-]
 
 [tool.uv.sources]
 torch = [
