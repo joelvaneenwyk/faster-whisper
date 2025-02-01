@@ -1,7 +1,11 @@
+"""Feature extraction for the Faster-Whisper model."""
+
 import numpy as np
 
 
 class FeatureExtractor:
+    """Functions to compute the log-Mel spectrogram of an audio waveform."""
+
     def __init__(
         self,
         feature_size=80,
@@ -9,7 +13,8 @@ class FeatureExtractor:
         hop_length=160,
         chunk_length=30,
         n_fft=400,
-    ):
+    ) -> None:
+        """Initialize the feature extractor."""
         self.n_fft = n_fft
         self.hop_length = hop_length
         self.chunk_length = chunk_length
@@ -23,6 +28,8 @@ class FeatureExtractor:
 
     @staticmethod
     def get_mel_filters(sr, n_fft, n_mels=128):
+        """Create a filterbank matrix to combine FFT bins into Mel-frequency bins."""
+
         # Initialize the weights
         n_mels = int(n_mels)
 
@@ -77,6 +84,8 @@ class FeatureExtractor:
         onesided: bool | None = None,
         return_complex: bool | None = None,
     ):
+        """Take a 1D or 2D array and compute the Short-Time Fourier Transform."""
+
         # Default initialization for hop_length and win_length
         hop_length = hop_length if hop_length is not None else n_fft // 4
         win_length = win_length if win_length is not None else n_fft
@@ -150,7 +159,7 @@ class FeatureExtractor:
         # Handle padding of the window if necessary
         if win_length < n_fft:
             left = (n_fft - win_length) // 2
-            window_ = np.zeros(n_fft, dtype=window.dtype)
+            window_ = np.zeros(n_fft, dtype=None if window is None else window.dtype)
             window_[left : left + win_length] = window
         else:
             window_ = window
