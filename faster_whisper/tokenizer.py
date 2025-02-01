@@ -90,7 +90,7 @@ class Tokenizer:
         return self.tokenizer.decode(text_tokens)
 
     def decode_with_timestamps(self, tokens: List[int]) -> str:
-        outputs = [[]]
+        outputs: list[str | int | list[int]] = [[]]
 
         for token in tokens:
             if token >= self.timestamp_begin:
@@ -98,6 +98,7 @@ class Tokenizer:
                 outputs.append(timestamp)
                 outputs.append([])
             else:
+                assert outputs[-1] is not None and isinstance(outputs[-1], list)
                 outputs[-1].append(token)
 
         return "".join(
@@ -187,8 +188,8 @@ class Tokenizer:
         self, tokens: List[int]
     ) -> Tuple[List[str], List[List[int]]]:
         subwords, subword_tokens_list = self.split_tokens_on_unicode(tokens)
-        words = []
-        word_tokens = []
+        words: list[str] = []
+        word_tokens: list[list[int]] = []
 
         for subword, subword_tokens in zip(subwords, subword_tokens_list):
             special = subword_tokens[0] >= self.eot
