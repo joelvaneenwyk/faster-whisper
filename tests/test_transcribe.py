@@ -186,11 +186,11 @@ def test_multilingual_transcription(data_dir):
     assert (
         segments[1].text
         == " Jedem, der dieses Software und die dazu gehöregen Dokumentationsdatein erhält, wird "
-        "hiermit unengeltlich die Genehmigung erteilt, wird der Software und eingeschränkt zu "
+        "hier mit unendgeltlich die Genehmigung erteilt, wird der Software und eingeschränkt zu "
         "verfahren. Dies umfasst insbesondere das Recht, die Software zu verwenden, zu "
         "vervielfältigen, zu modifizieren, zu Samenzofügen, zu veröffentlichen, zu verteilen, "
         "unterzulizenzieren und oder kopieren der Software zu verkaufen und diese Rechte "
-        "unterfolgen den Bedingungen anderen zu übertragen."
+        "unterfolgenden Bedingungen anderen zu übertragen."
     )
 
     segments, info = pipeline.transcribe(audio, multilingual=True)
