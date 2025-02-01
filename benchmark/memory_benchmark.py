@@ -1,10 +1,8 @@
 import argparse
 import time
-
 from typing import Callable
 
 import py3nvml.py3nvml as nvml
-
 from memory_profiler import memory_usage
 from utils import MyThread, get_logger, inference
 
