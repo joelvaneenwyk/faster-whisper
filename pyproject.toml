@@ -116,7 +116,7 @@ profile = "black"
 lines_between_types = 1
 
 [tool.pytest.ini_options]
-addopts = "-v -rA --full-trace --capture=tee-sys"
+addopts = "-vv -rA --full-trace --capture=tee-sys"
 testpaths = ["./tests"]
 log_file_level = "DEBUG"
 log_level = "DEBUG"
