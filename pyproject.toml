@@ -10,7 +10,8 @@ dependencies = [
     "onnxruntime>=1.14,<2",
     "av>=11",
     "tqdm",
-    "numpy"
+    "numpy",
+    "torch"
 ]
 readme = "README.md"
 requires-python = ">= 3.10"
