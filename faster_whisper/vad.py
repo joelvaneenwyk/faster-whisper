@@ -281,12 +281,12 @@ class SileroVADModel:
     def __call__(
         self, audio: np.ndarray, num_samples: int = 512, context_size_samples: int = 64
     ):
-        assert (
-            audio.ndim == 2
-        ), "Input should be a 2D array with size (batch_size, num_samples)"
-        assert (
-            audio.shape[1] % num_samples == 0
-        ), "Input size should be a multiple of num_samples"
+        assert audio.ndim == 2, (
+            "Input should be a 2D array with size (batch_size, num_samples)"
+        )
+        assert audio.shape[1] % num_samples == 0, (
+            "Input size should be a multiple of num_samples"
+        )
 
         batch_size = audio.shape[0]
 

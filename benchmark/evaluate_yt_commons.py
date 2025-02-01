@@ -28,7 +28,7 @@ def url_to_audio(row):
         buffer.seek(0)
         row["audio"] = decode_audio(buffer)
     except VideoUnavailable:
-        print(f'Failed to download: {row["link"]}')
+        print(f"Failed to download: {row['link']}")
         row["audio"] = []
     return row
 
