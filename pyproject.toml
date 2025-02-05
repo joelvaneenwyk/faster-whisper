@@ -3,7 +3,7 @@ name = "faster-whisper"
 version = "1.0.3"
 description = "Faster Whisper transcription with CTranslate2"
 authors = [{ name = "Guillaume Klein" }]
-license = "MIT"
+license = { file = "LICENSE" }
 readme = "README.md"
 
 # Require Python 3.10+ for `onnxruntime`
@@ -69,6 +69,13 @@ dev = [
     "types-tqdm>=4.67.0.20241221",
     "wheel>=0.45.1",
     "pip>=25.0",
+    "build>=1.2.2.post1",
+    "transformers>=4.48.2",
+    "jiwer>=3.1.0",
+    "datasets>=3.2.0",
+    "memory-profiler>=0.61.0",
+    "py3nvml>=0.2.7",
+    "pytubefix>=8.12.1",
 ]
 
 [build-system]
