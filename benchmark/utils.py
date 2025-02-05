@@ -1,4 +1,5 @@
 import logging
+
 from threading import Thread
 from typing import Optional
 

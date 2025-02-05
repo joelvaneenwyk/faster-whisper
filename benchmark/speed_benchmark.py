@@ -1,5 +1,6 @@
 import argparse
 import timeit
+
 from typing import Callable
 
 from utils import inference

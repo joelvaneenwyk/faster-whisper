@@ -1,10 +1,12 @@
 import logging
 import os
 import re
+
 from typing import List, Optional
 
 import huggingface_hub
 import requests
+
 from tqdm.auto import tqdm
 
 _MODELS = {

@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import zlib
+
 from dataclasses import asdict, dataclass
 from inspect import signature
 from math import ceil
@@ -12,6 +13,7 @@ from warnings import warn
 import ctranslate2
 import numpy as np
 import tokenizers
+
 from tqdm import tqdm
 
 from faster_whisper.audio import decode_audio, pad_or_trim
