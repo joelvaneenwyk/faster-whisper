@@ -521,11 +521,13 @@ dev = [
     { name = "types-pillow" },
     { name = "types-protobuf" },
     { name = "types-pygments" },
+    { name = "types-pywin32" },
     { name = "types-pyyaml" },
     { name = "types-redis" },
     { name = "types-requests" },
     { name = "types-simplejson" },
     { name = "types-tabulate" },
+    { name = "types-tensorflow" },
     { name = "types-tqdm" },
     { name = "wheel" },
 ]
@@ -564,11 +566,13 @@ dev = [
     { name = "types-pillow", specifier = ">=10.2.0.20240822" },
     { name = "types-protobuf", specifier = ">=5.29.1.20241207" },
     { name = "types-pygments", specifier = ">=2.19.0.20250107" },
+    { name = "types-pywin32", specifier = ">=308.0.0.20250128" },
     { name = "types-pyyaml", specifier = ">=6.0.12.20241230" },
     { name = "types-redis", specifier = ">=4.6.0.20241004" },
     { name = "types-requests", specifier = ">=2.32.0.20241016" },
     { name = "types-simplejson", specifier = ">=3.19.0.20241221" },
     { name = "types-tabulate", specifier = ">=0.9.0.20241207" },
+    { name = "types-tensorflow", specifier = ">=2.18.0.20241227" },
     { name = "types-tqdm", specifier = ">=4.67.0.20241221" },
     { name = "wheel", specifier = ">=0.45.1" },
 ]
@@ -1977,6 +1981,15 @@ wheels = [
 ]
 
 [[package]]
+name = "types-pywin32"
+version = "308.0.0.20250128"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e7/f2/0550f6c112e2a5ac4b1e8e44c342bbd4b584752b36e8977dee0d18af0696/types_pywin32-308.0.0.20250128.tar.gz", hash = "sha256:75f4e0f4518bdcf7979e4333dcd7f60e7604024c4e2ad15295a0788bc61c59b6", size = 260991 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/71/bb36fc045dd5e6061c9fb5c489379d4492503a03b62a26c84527d740a4c1/types_pywin32-308.0.0.20250128-py3-none-any.whl", hash = "sha256:496556e88a25867be62decf2b6ae397368cd03586936e1a5ac285093dac11dd5", size = 323472 },
+]
+
+[[package]]
 name = "types-pyyaml"
 version = "6.0.12.20241230"
 source = { registry = "https://pypi.org/simple" }
@@ -2035,6 +2048,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/3f/43/16030404a327e4ff8c692f2273854019ed36718667b2993609dc37d14dd4/types_tabulate-0.9.0.20241207.tar.gz", hash = "sha256:ac1ac174750c0a385dfd248edc6279fa328aaf4ea317915ab879a2ec47833230", size = 8195 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5e/86/a9ebfd509cbe74471106dffed320e208c72537f9aeb0a55eaa6b1b5e4d17/types_tabulate-0.9.0.20241207-py3-none-any.whl", hash = "sha256:b8dad1343c2a8ba5861c5441370c3e35908edd234ff036d4298708a1d4cf8a85", size = 8307 },
+]
+
+[[package]]
+name = "types-tensorflow"
+version = "2.18.0.20241227"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "types-protobuf" },
+    { name = "types-requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/86/55/7cf83c73e4d3ddf81fbbe43d9a82f4e9a9237baac7ad6b7bbf2caebee3f0/types_tensorflow-2.18.0.20241227.tar.gz", hash = "sha256:76bc16742853310ab9a8fbc890371d9f7682eb396146d8078023162372362587", size = 252314 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4e/c9/36947998ed1caa20dbf9f751f3d56c409a7cd735c3227b5783523971b5d9/types_tensorflow-2.18.0.20241227-py3-none-any.whl", hash = "sha256:71925109648481534e039ed6d7e606ec5a2e2cb72e3c979685b92b6479627455", size = 324227 },
 ]
 
 [[package]]

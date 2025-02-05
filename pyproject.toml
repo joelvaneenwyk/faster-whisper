@@ -50,6 +50,14 @@ include-package-data = true
 
 [dependency-groups]
 dev = [
+    # Benchmarks
+    "transformers>=4.48.2",
+    "jiwer>=3.1.0",
+    "datasets>=3.2.0",
+    "memory-profiler>=0.61.0",
+    "py3nvml>=0.2.7",
+    "pytubefix>=8.12.1",
+    # General dependencies and type stubs
     "pytest>=8.3.3",
     "ruff>=0.6.8",
     "isort>=5.13.2",
@@ -70,12 +78,8 @@ dev = [
     "wheel>=0.45.1",
     "pip>=25.0",
     "build>=1.2.2.post1",
-    "transformers>=4.48.2",
-    "jiwer>=3.1.0",
-    "datasets>=3.2.0",
-    "memory-profiler>=0.61.0",
-    "py3nvml>=0.2.7",
-    "pytubefix>=8.12.1",
+    "types-pywin32>=308.0.0.20250128",
+    "types-tensorflow>=2.18.0.20241227",
 ]
 
 [build-system]
