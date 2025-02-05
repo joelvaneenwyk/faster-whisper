@@ -4,12 +4,12 @@ import os
 
 from io import BytesIO
 
-from datasets import load_dataset
+from datasets import load_dataset  # type: ignore[import-untyped]
 from jiwer import wer
-from pytubefix import YouTube
-from pytubefix.exceptions import VideoUnavailable
+from pytubefix import YouTube  # type: ignore[import-untyped]
+from pytubefix.exceptions import VideoUnavailable  # type: ignore[import-untyped]
 from tqdm import tqdm
-from transformers.models.whisper.english_normalizer import EnglishTextNormalizer
+from transformers.models.whisper.english_normalizer import EnglishTextNormalizer  # type: ignore[import-untyped]
 
 from faster_whisper import BatchedInferencePipeline, WhisperModel, decode_audio
 
@@ -24,7 +24,8 @@ def url_to_audio(row):
             .desc()
             .last()
         )
-        video.stream_to_buffer(buffer)
+        if video is not None:
+            video.stream_to_buffer(buffer)
         buffer.seek(0)
         row["audio"] = decode_audio(buffer)
     except VideoUnavailable:
@@ -50,14 +51,14 @@ dataset = load_dataset("mobiuslabsgmbh/youtube-commons-asr-eval", streaming=True
     url_to_audio
 )
 model = WhisperModel("large-v3", device="cuda")
-pipeline = BatchedInferencePipeline(model, device="cuda")
+pipeline = BatchedInferencePipeline(model)
 
 
 all_transcriptions = []
 all_references = []
 # iterate over the dataset and run inference
 for i, row in tqdm(enumerate(dataset["test"]), desc="Evaluating..."):
-    if not row["audio"]:
+    if not row["audio"].any():
         continue
     result, info = pipeline.transcribe(
         row["audio"][0],
