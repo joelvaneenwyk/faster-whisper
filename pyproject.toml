@@ -77,8 +77,6 @@ build-backend = "hatchling.build"
 [tool.uv]
 managed = true
 package = true
-prerelease = "allow"
-index-strategy = "unsafe-best-match"
 link-mode = "copy"
 
 [tool.uv.sources]
@@ -87,22 +85,10 @@ torch = [
     { index = "pytorch-gpu", marker = "sys_platform != 'darwin'" },
     { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
 ]
-torchaudio = [
-    { index = "pytorch-gpu", marker = "sys_platform != 'darwin'" },
-    { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
-]
-torchvision = [
-    { index = "pytorch-gpu", marker = "sys_platform != 'darwin'" },
-    { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
-]
-triton = [
-    { index = "pytorch-gpu", marker = "sys_platform == 'win32'" },
-    { index = "pytorch-cpu", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-]
 
 [[tool.uv.index]]
 name = "pytorch-gpu"
-url = "https://download.pytorch.org/whl/nightly/cu126"
+url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 prerelease = "allow"
 
