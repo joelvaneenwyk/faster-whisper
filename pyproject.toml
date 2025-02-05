@@ -90,13 +90,13 @@ torch = [
 name = "pytorch-gpu"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
-prerelease = "allow"
+prerelease = "disallow"
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
-prerelease = "allow"
+prerelease = "disallow"
 
 [tool.hatch.metadata]
 allow-direct-references = true

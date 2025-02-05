@@ -21,5 +21,3 @@ venv/
 .ruff_cache/
 
 dist/
-
-uv.lock
