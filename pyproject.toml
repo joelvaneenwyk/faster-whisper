@@ -82,6 +82,7 @@ index-strategy = "unsafe-best-match"
 link-mode = "copy"
 
 [tool.uv.sources]
+pyyaml = { git = "https://github.com/yaml/pyyaml.git" }
 torch = [
     { index = "pytorch-gpu", marker = "sys_platform != 'darwin'" },
     { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
@@ -98,10 +99,6 @@ triton = [
     { index = "pytorch-gpu", marker = "sys_platform == 'win32'" },
     { index = "pytorch-cpu", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
 ]
-pyyaml = { git = "https://github.com/yaml/pyyaml.git" }
-
-[[tool.uv.index]]
-url = "https://pypi.ngc.nvidia.com/"
 
 [[tool.uv.index]]
 name = "pytorch-gpu"
