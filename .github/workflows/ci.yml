@@ -9,7 +9,7 @@ on:
     branches: [main, master]
 
 env:
-  DEFAULT_PYTHON_VERSION: 3.9
+  DEFAULT_PYTHON_VERSION: 3.10
 
 jobs:
   check-code-format:
@@ -94,13 +94,9 @@ jobs:
           enable-cache: true
           python-version: "${{ env.DEFAULT_PYTHON_VERSION }}"
 
-      - name: Install module
-        run: |
-          uv sync
-
       - name: Run pytest
         run: |
-          uv run pytest -v tests/
+          uv run pytest
 
   build-and-push-package:
     runs-on: ubuntu-latest

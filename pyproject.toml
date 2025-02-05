@@ -3,18 +3,12 @@ name = "faster-whisper"
 version = "1.0.3"
 description = "Faster Whisper transcription with CTranslate2"
 authors = [{ name = "Guillaume Klein" }]
-dependencies = [
-    "ctranslate2>=4.0,<5",
-    "huggingface_hub>=0.13",
-    "tokenizers>=0.13,<1",
-    "onnxruntime>=1.14,<2; sys_platform == 'win32'",
-    "av>=11",
-    "tqdm>=4",
-    "numpy>=1",
-    "torch>=2"
-]
+license = "MIT"
 readme = "README.md"
-requires-python = ">= 3.9"
+
+# Require Python 3.10+ for `onnxruntime`
+requires-python = ">=3.10"
+
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -22,15 +16,12 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-license = "MIT"
 keywords = [
     "openai",
     "whisper",
@@ -39,6 +30,16 @@ keywords = [
     "inference",
     "quantization",
     "transformer",
+]
+dependencies = [
+    "ctranslate2>=4.0,<5",
+    "huggingface_hub>=0.13",
+    "tokenizers>=0.13,<1",
+    "onnxruntime>=1.14,<2; sys_platform == 'win32'",
+    "av>=11",
+    "tqdm>=4",
+    "numpy>=1",
+    "torch>=2",
 ]
 
 [project.urls]
