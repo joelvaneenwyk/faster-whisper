@@ -3,9 +3,17 @@ import time
 
 from typing import Callable
 
-import py3nvml.py3nvml as nvml
+from py3nvml.py3nvml import (  # type: ignore[import-untyped]
+    nvmlDeviceGetHandleByIndex,
+    nvmlDeviceGetName,
+    nvmlInit,
+    nvmlShutdown,
+    nvmlDeviceGetMemoryInfo,
+    nvmlDeviceGetPowerManagementLimit,
+    nvmlDeviceGetPowerUsage,
+)
 
-from memory_profiler import memory_usage
+from memory_profiler import memory_usage  # type: ignore[import-untyped]
 from utils import MyThread, get_logger, inference
 
 logger = get_logger("faster-whisper")
@@ -32,21 +40,19 @@ def measure_memory(func: Callable[[], None]):
             " Make sure to not have additional processes running on the same GPU."
         )
         # init nvml
-        nvml.nvmlInit()
-        handle = nvml.nvmlDeviceGetHandleByIndex(device_idx)
-        gpu_name = nvml.nvmlDeviceGetName(handle)
-        gpu_memory_limit = nvml.nvmlDeviceGetMemoryInfo(handle).total >> 20
-        gpu_power_limit = nvml.nvmlDeviceGetPowerManagementLimit(handle) / 1000.0
+        nvmlInit()
+        handle = nvmlDeviceGetHandleByIndex(device_idx)
+        gpu_name = nvmlDeviceGetName(handle)  # type: str
+        gpu_memory_limit = nvmlDeviceGetMemoryInfo(handle).total >> 20
+        gpu_power_limit = nvmlDeviceGetPowerManagementLimit(handle) / 1000.0
         info = {"gpu_memory_usage": [], "gpu_power_usage": []}
 
         def _get_gpu_info():
             while True:
                 info["gpu_memory_usage"].append(
-                    nvml.nvmlDeviceGetMemoryInfo(handle).used >> 20
+                    nvmlDeviceGetMemoryInfo(handle).used >> 20
                 )
-                info["gpu_power_usage"].append(
-                    nvml.nvmlDeviceGetPowerUsage(handle) / 1000
-                )
+                info["gpu_power_usage"].append(nvmlDeviceGetPowerUsage(handle) / 1000)
                 time.sleep(interval)
 
                 if stop:
@@ -63,9 +69,13 @@ def measure_memory(func: Callable[[], None]):
         result = thread.get_result()
 
         # shutdown nvml
-        nvml.nvmlShutdown()
-        max_memory_usage = max(result["gpu_memory_usage"])
-        max_power_usage = max(result["gpu_power_usage"])
+        nvmlShutdown()
+        if result is not None:
+            max_memory_usage = max(result["gpu_memory_usage"])
+            max_power_usage = max(result["gpu_power_usage"])
+        else:
+            max_memory_usage = 0
+            max_power_usage = 0
         print("GPU name: %s" % gpu_name)
         print("GPU device index: %s" % device_idx)
         print(

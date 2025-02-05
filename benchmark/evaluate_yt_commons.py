@@ -4,17 +4,18 @@ import os
 
 from io import BytesIO
 
-from datasets import load_dataset  # type: ignore[import-untyped]
+from datasets import load_dataset, IterableDatasetDict  # type: ignore[import-untyped]
 from jiwer import wer
 from pytubefix import YouTube  # type: ignore[import-untyped]
 from pytubefix.exceptions import VideoUnavailable  # type: ignore[import-untyped]
 from tqdm import tqdm
 from transformers.models.whisper.english_normalizer import EnglishTextNormalizer  # type: ignore[import-untyped]
+from typing import cast
 
 from faster_whisper import BatchedInferencePipeline, WhisperModel, decode_audio
 
 
-def url_to_audio(row):
+def url_to_audio(row: dict) -> dict:
     buffer = BytesIO()
     yt = YouTube(row["link"])
     try:
@@ -44,12 +45,16 @@ parser.add_argument(
 )
 args = parser.parse_args()
 
-with open(os.path.join(os.path.dirname(__file__), "normalizer.json"), "r") as f:
+with open(
+    os.path.join(os.path.dirname(__file__), "normalizer.json"), "r", encoding="utf-8"
+) as f:
     normalizer = EnglishTextNormalizer(json.load(f))
 
-dataset = load_dataset("mobiuslabsgmbh/youtube-commons-asr-eval", streaming=True).map(
-    url_to_audio
+dataset_source = cast(
+    IterableDatasetDict,
+    load_dataset("mobiuslabsgmbh/youtube-commons-asr-eval", streaming=True),
 )
+dataset = dataset_source.map(url_to_audio)
 model = WhisperModel("large-v3", device="cuda")
 pipeline = BatchedInferencePipeline(model)
 
