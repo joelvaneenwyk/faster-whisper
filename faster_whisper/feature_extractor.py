@@ -128,7 +128,7 @@ class FeatureExtractor:
             input_array = np.pad(
                 input_array,
                 ((0, 0), (pad_amount, pad_amount)),
-                mode=mode  # type: ignore
+                mode=mode,  # type: ignore
             )
 
         batch, length = input_array.shape
