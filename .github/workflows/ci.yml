@@ -46,6 +46,47 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - uses: Jimver/cuda-toolkit@v0.2.19
+        id: cuda-toolkit
+        with:
+          method: "network"
+          sub-packages: '["nvcc"]'
+          # https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/
+          non-cuda-sub-packages: >-
+            [
+            "cudnn9-cuda",
+            "cuda-cudart",
+            "libcufft",
+            "libcurand",
+            "libcusolver",
+            "libcusparse-dev",
+            "libcusparse",
+            "libcusparse",
+            "libcublas",
+            "cuda-cupti",
+            "libnvjitlink",
+            "libnvjitlink-dev"
+            ]
+
+      - name: Install dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libsndfile1 \
+            portaudio19-dev \
+            libcusparselt-dev \
+            libcusparselt0 \
+            libnccl2 \
+            libnccl-dev \
+            ffmpeg
+
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+        id: setup-ffmpeg
 
       - name: Install Python // uv
         uses: astral-sh/setup-uv@v5
