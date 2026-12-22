@@ -7,7 +7,7 @@ license = { file = "LICENSE" }
 readme = "README.md"
 
 # Require Python 3.10+ for `onnxruntime`
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 
 classifiers = [
     "Development Status :: 4 - Beta",
